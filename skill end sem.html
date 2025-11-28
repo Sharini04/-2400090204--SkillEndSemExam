@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Forms Output</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+    }
+
+    form {
+      padding: 20px;
+      border: 1px solid #ccc;
+      width: 300px;
+      border-radius: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Final Output</h1>
+
+  <div class="container">
+
+    <!-- STUDENT LOGIN FORM -->
+    <form id="loginForm">
+      <h2>Student Login</h2>
+
+      <input type="email" name="email" placeholder="Email" />
+      <input type="password" name="password" placeholder="Password" />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- STUDENT REGISTRATION FORM -->
+    <form id="registerForm">
+      <h2>Student Registration</h2>
+
+      <input type="text" name="name" placeholder="Full Name" />
+      <input type="email" name="email" placeholder="Email" />
+      <input type="password" name="password" placeholder="Password" />
+
+      <button type="submit">Register</button>
+    </form>
+
+  </div>
+
+  <script>
+    // ----- Handle Input Change Logs -----
+    document.querySelectorAll("input").forEach((input) => {
+      input.addEventListener("input", (e) => {
+        console.log(`Input Change -> ${e.target.name}: ${e.target.value}`);
+      });
+    });
+
+    // ----- LOGIN FORM SUBMISSION -----
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const data = {
+        email: this.email.value,
+        password: this.password.value,
+      };
+
+      console.log("Login Form Submitted:", data);
+      alert("Login submitted! Check console for data.");
+    });
+
+    // ----- REGISTRATION FORM SUBMISSION -----
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const data = {
+        name: this.name.value,
+        email: this.email.value,
+        password: this.password.value,
+      };
+
+      console.log("Registration Form Submitted:", data);
+      alert("Registration submitted! Check console for data.");
+    });
+  </script>
+
+</body>
+</html>
